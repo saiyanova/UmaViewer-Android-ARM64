@@ -1,8 +1,7 @@
 
 name: Build Android ARM64 APK
 
-on:
-  workflow_dispatch:
+on: workflow_dispatch
 
 permissions:
   contents: read
@@ -23,7 +22,6 @@ jobs:
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
@@ -31,7 +29,6 @@ jobs:
           buildsPath: build
           buildName: UmaViewer
           versioning: None
-          androidAppBundle: false
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
